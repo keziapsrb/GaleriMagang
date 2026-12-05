@@ -1,28 +1,37 @@
+import 'dotenv/config'
+import express from 'express'
+import cors from 'cors'
+import multer from 'multer'
+import { pool } from './db.js'
+import { wrap } from './auth.js'
+import { PUBLIC_DIR } from './upload.js'
+import akun from './routes/akun.js'
+import publik from './routes/publik.js'
+import pendaftaran from './routes/pendaftaran.js'
+import admin from './routes/admin.js'
 
-import 'dotenv/config';
-import express from 'express';
-import cors from 'cors';
-import mysql from 'mysql2/promise';
+const app = express()
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }))
+app.use(express.json())
+app.use('/storage', express.static(PUBLIC_DIR)) // hanya folder publik, bukan folder privat
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+app.get('/api/health', wrap(async (req, res) => {
+  await pool.query('SELECT 1')
+  res.json({ ok: true, pesan: 'React, Express, dan database sudah tersambung!' })
+}))
 
-const db = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '261005',
-  database: process.env.DB_NAME || 'magang',
-});
+app.use('/api', akun)
+app.use('/api', publik)
+app.use('/api', pendaftaran)
+app.use('/api/admin', admin)
 
-app.get('/api/tes', async (req, res) => {
-  try {
-    await db.query('SELECT 1');
-    res.json({ pesan: 'React, Express, dan database sudah tersambung!' });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ pesan: 'Database gagal tersambung' });
-  }
-});
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError)
+    return res.status(400).json({ message: err.code === 'LIMIT_FILE_SIZE' ? 'File terlalu besar (maks. 5 MB).' : 'Upload gagal.' })
+  if (err.status) return res.status(err.status).json({ message: err.message })
+  console.error(err)
+  res.status(500).json({ message: 'Terjadi kesalahan di server.' })
+})
 
-app.listen(3000, () => console.log('Server jalan di http://localhost:3000'));
+const port = process.env.PORT || 5000
+app.listen(port, () => console.log(`Server berjalan di http://localhost:${port}`))

@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ================= WARNA (GANTI DI SINI) =================
+   Aturan 60-30-10, berlaku di mode gelap maupun terang
+   LATAR      60%  gelap: charcoal #1A1C25 / #21232E   terang: biru muda #F4F7FF / #E7EEFF
+   BIRU       30%  royal blue #105BFF (garis, frame, ikon), biru tua untuk teks di mode terang
+   TANGERINE  10%  #FE8500 hanya untuk tombol aksi
+   Mode terang aktif lewat atribut data-theme="light" pada <html>.
+   ========================================================== */
+:root{
+  color-scheme:dark;
+  --bg:#1A1C25; --bg-2:#21232E; --bg-3:#2A2D3A;
+  --blue:#105BFF; --blue-rgb:16,91,255; --blue-2:#5C8DFF; --blue-soft:#8FB0FF;
+  --acc:#FE8500; --acc-2:#FFA640; --acc-rgb:254,133,0; --acc-soft:#FFB25E; --on-acc:#1A1C25;
+  --text:#F3F4F8; --muted:#ABAFBE; --dim:#9CA1B2;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.13);
+  --grad:linear-gradient(90deg,var(--acc),var(--acc-2));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+
+  /* permukaan dan lapisan (ikut berubah per tema) */
+  --surface:rgba(255,255,255,.025); --surface-0:rgba(255,255,255,.015);
+  --ghost:rgba(255,255,255,.04); --ghost-h:rgba(255,255,255,.08); --hover-bg:rgba(255,255,255,.05);
+  --nav-bg:rgba(26,28,37,.8); --bottom-bg:rgba(26,28,37,.94); --pop-bg:rgba(33,35,46,.95);
+  --nav-link:#C4C9D6; --sel-text:#fff;
+  --glow:rgba(16,91,255,.22); --shadow-c:rgba(0,0,0,.8);
+  --ph-1:#2A2D3A; --ph-2:#17181F;
+  --fb-a:.28; --flip-back-text:#DCE3F5;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F4F7FF; --bg-2:#E7EEFF; --bg-3:#FFFFFF;
+  --blue-2:#3F7BFF; --blue-soft:#0A47CC;
+  --acc-soft:#A85500;
+  --text:#0E1A3A; --muted:#44506E; --dim:#566283;
+  --line:rgba(14,26,58,.10); --line-2:rgba(14,26,58,.16);
+
+  --surface:rgba(255,255,255,.85); --surface-0:rgba(255,255,255,.6);
+  --ghost:rgba(255,255,255,.7); --ghost-h:#FFFFFF; --hover-bg:rgba(14,26,58,.06);
+  --nav-bg:rgba(255,255,255,.82); --bottom-bg:rgba(255,255,255,.95); --pop-bg:#FFFFFF;
+  --nav-link:#33405F; --sel-text:#0A3BB0;
+  --glow:rgba(16,91,255,.14); --shadow-c:rgba(14,26,58,.28);
+  --ph-1:#DCE7FF; --ph-2:#C4D6FF;
+  --fb-a:.16; --flip-back-text:#1B2B55;
+}
+html{background:var(--bg)}
