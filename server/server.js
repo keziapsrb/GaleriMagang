@@ -1,3 +1,5 @@
+
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mysql from 'mysql2/promise';
@@ -7,10 +9,10 @@ app.use(cors());
 app.use(express.json());
 
 const db = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
-  password: '', // bawaan Laragon biasanya kosong
-  database: 'magang',
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '261005',
+  database: process.env.DB_NAME || 'magang',
 });
 
 app.get('/api/tes', async (req, res) => {
